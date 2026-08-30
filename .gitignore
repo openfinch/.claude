@@ -1,0 +1,28 @@
+# Runtime state written by Claude Code into ~/.claude.
+# These are symlinked-in directories' siblings, never tracked here, but the
+# patterns guard against an accidental `cp -r ~/.claude .` or a stray symlink.
+backups/
+file-history/
+ide/
+projects/
+session-env/
+sessions/
+shell-snapshots/
+statsig/
+todos/
+history.jsonl
+.last-cleanup
+
+# Credentials and machine-local config. Must never be committed.
+.credentials.json
+.claude.json
+.claude.json.backup*
+settings.local.json
+*.local.json
+
+# macOS
+.DS_Store
+
+# Skills that reference private project internals. Kept locally in ~/.claude via
+# the symlink, deliberately excluded from this public repo.
+skills/three-amigos/
