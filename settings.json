@@ -6,8 +6,32 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.claude/hooks/notify-1password-approval.sh",
-            "timeout": 5000
+            "command": "$HOME/.claude/hooks/pre-notify-1password-approval.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/post-notify-1password-approval.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/post-notify-1password-approval.sh",
+            "timeout": 5
           }
         ]
       }
@@ -15,5 +39,14 @@
   },
   "skipWorkflowUsageWarning": true,
   "agentPushNotifEnabled": true,
-  "inputNeededNotifEnabled": true
+  "inputNeededNotifEnabled": true,
+  "respectGitignore": false,
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": false
+  },
+  "theme": "dark"
 }
